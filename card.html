@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un regalo para ti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;1,300&family=Commissioner:wght@400;500&display=swap">
+<style>
+@page{size:105mm 148mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;width:105mm;height:148mm}
+body{background:#f7f5f0;color:#1a1a1a;font-family:"Commissioner",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.frame{position:absolute;inset:6mm;border:.2mm solid #dedbd3}
+.eye{font-size:6.2pt;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#8f8a80}
+.env{position:relative;width:52mm;height:34.7mm;margin:7mm 0 0}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.env svg *{fill:none;stroke:#8f8a80;stroke-width:.5}
+.seal{position:absolute;left:50%;top:56%;width:11mm;height:11mm;transform:translate(-50%,-50%);border-radius:50%;border:.2mm solid #dedbd3;background:#f7f5f0;display:grid;place-items:center}
+.seal i{width:1.5mm;height:1.5mm;border-radius:50%;background:#a8781f}
+.to{font-family:"Noto Serif Display",Georgia,serif;font-style:italic;font-weight:300;font-size:19pt;margin:8mm 0 0}
+.open{margin-top:11mm;font-family:"Noto Serif Display",Georgia,serif;font-weight:300;font-size:11.5pt;padding-bottom:1.2mm;border-bottom:.2mm solid #a8781f}
+.en{margin-top:2.2mm;font-size:6.5pt;letter-spacing:.24em;text-transform:uppercase;color:#8f8a80}
+.tri{display:flex;width:12mm;height:.25mm;position:absolute;bottom:11mm;left:50%;transform:translateX(-50%)}
+.tri i:nth-child(1){flex:2;background:#d9a400}.tri i:nth-child(2){flex:1;background:#1f3f8f}.tri i:nth-child(3){flex:1;background:#b3261e}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<a href="https://andresinp.github.io/regalo/">
+  <div class="eye">Un regalo</div>
+  <div class="env">
+    <svg viewBox="-2 -2 304 204" preserveAspectRatio="none" style="overflow:visible">
+      <rect x="0" y="0" width="300" height="200"/>
+      <polyline points="0,0 150,112 300,0"/>
+      <polyline points="0,200 112,88"/>
+      <polyline points="300,200 188,88"/>
+    </svg>
+    <div class="seal"><i></i></div>
+  </div>
+  <p class="to">para ti</p>
+  <span class="open">Ábrelo aquí</span>
+  <span class="en">click here</span>
+  <div class="tri"><i></i><i></i><i></i></div>
+</a>
+</body>
+</html>
