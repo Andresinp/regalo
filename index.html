@@ -405,6 +405,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   }
 
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const WD = ["dom","lun","mar","mié","jue","vie","sáb"];
+  const MO = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const shortDay = d => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`;
   const longDay = d => `${fmt({weekday:"long"}, d)} ${d.getDate()} de ${fmt({month:"long"}, d)}`;
 
   /* merge back-to-back hours on the same day into one block */
@@ -424,18 +427,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       const d = dayDate(b.day);
       const a = new Date(d); a.setHours(b.start);
       const z = new Date(d); z.setHours(b.end);
-      let s = `• ${longDay(d)}, de ${hh(b.start)} a ${hh(b.end)}`;
+      let s = `• *${shortDay(d)}*, ${hh(b.start)}–${hh(b.end)}`;
       if (differs){
         const ia = fmt({hour:"2-digit", minute:"2-digit", hour12:false}, a, IST);
         const iz = fmt({hour:"2-digit", minute:"2-digit", hour12:false}, z, IST);
-        const id = fmt({weekday:"long"}, a, IST);
-        const ld = fmt({weekday:"long"}, a);
-        if (ia !== hh(b.start) || id !== ld) s += ` (Estambul: ${id !== ld ? id + " " : ""}${ia}–${iz})`;
+        const id = WD[new Date(a.toLocaleString("en-US", {timeZone:IST})).getDay()];
+        const ld = WD[d.getDay()];
+        if (ia !== hh(b.start) || id !== ld) s += ` (Ist ${id !== ld ? id + " " : ""}${ia}–${iz})`;
       }
       return s;
     });
     let t = "Hola Andrés, ¿cómo estás? Me gustaría tener clases:\n\n" + lines.join("\n");
-    if (differs) t += `\n\nHoras en mi zona: ${zoneLabel()}. Entre paréntesis, la hora de Estambul.`;
     t += "\n\n_It's me, Peter, Camila’s reigning monarch of British handsomeness_";
     return t;
   }
