@@ -427,8 +427,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       }
       return s;
     });
-    let t = "Hola Andrés, ¿cómo estás?\n\nMe gustaría tener clases en estos días y a estas horas, si es posible y si estás disponible:\n\n" + lines.join("\n");
+    let t = "Hola Andrés, ¿cómo estás? Me gustaría tener clases:\n\n" + lines.join("\n");
     if (differs) t += `\n\n(Mi zona horaria: ${localTZ.replace(/_/g," ")})`;
+    t += "\n\n_It's me, Peter, Camila’s reigning monarch of British handsomeness_";
     return t;
   }
 
