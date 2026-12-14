@@ -306,9 +306,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   const hh = h => String(h).padStart(2, "0") + ":00";
   const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   const IST = "Europe/Istanbul";
+  /* readable zone: "Emiratos Árabes (GMT+4)"; Abu Dhabi devices report Asia/Dubai */
+  function zoneLabel(){
+    const off = (() => { try { return new Intl.DateTimeFormat("es", {timeZone:localTZ, timeZoneName:"shortOffset"})
+      .formatToParts(new Date()).find(p => p.type === "timeZoneName").value; } catch(e){ return ""; } })();
+    const place = localTZ === "Asia/Dubai" ? "Emiratos Árabes" : (localTZ.split("/").pop() || "").replace(/_/g, " ");
+    return off ? `${place} (${off})` : place;
+  }
 
   document.getElementById("tz").textContent =
-    localTZ && localTZ !== IST ? `Horas en tu zona (${localTZ.replace(/_/g," ")})` : "Hora de Estambul";
+    localTZ && localTZ !== IST ? `Horas en tu zona: ${zoneLabel()}` : "Hora de Estambul";
 
   const daysEl = document.getElementById("days");
   const timesEl = document.getElementById("times");
@@ -423,12 +430,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         const iz = fmt({hour:"2-digit", minute:"2-digit", hour12:false}, z, IST);
         const id = fmt({weekday:"long"}, a, IST);
         const ld = fmt({weekday:"long"}, a);
-        if (ia !== hh(b.start) || id !== ld) s += ` (hora de Estambul: ${id !== ld ? id + " " : ""}${ia}–${iz})`;
+        if (ia !== hh(b.start) || id !== ld) s += ` (Estambul: ${id !== ld ? id + " " : ""}${ia}–${iz})`;
       }
       return s;
     });
     let t = "Hola Andrés, ¿cómo estás? Me gustaría tener clases:\n\n" + lines.join("\n");
-    if (differs) t += `\n\n(Mi zona horaria: ${localTZ.replace(/_/g," ")})`;
+    if (differs) t += `\n\nHoras en mi zona: ${zoneLabel()}. Entre paréntesis, la hora de Estambul.`;
     t += "\n\n_It's me, Peter, Camila’s reigning monarch of British handsomeness_";
     return t;
   }
